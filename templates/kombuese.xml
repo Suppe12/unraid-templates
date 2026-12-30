@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>kombuese</Name>
+  <Repository>ghcr.io/suppe12/kombuese:2</Repository>
+  <Registry>https://github.com/Suppe12/kombuese/pkgs/container/kombuese</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Suppe12/kombuese/issues</Support>
+  <Project>https://github.com/Suppe12/kombuese</Project>
+  <ReadMe>https://github.com/Suppe12/kombuese/blob/main/docs/installation.md</ReadMe>
+  <License>AGPL-3.0-or-later</License>
+  <Overview>Kombüse is a kitchen app for your household. Swipe through dishes and decide together, keep your recipes, plan the week, cook several meals at once in meal prep mode, track fridge, freezer and cupboard with best-before dates, and get one shopping list out of it. AI is optional: Claude, an OpenAI-compatible or local model, or your own agent. In English and German.
+
+After the installation, open the web page and create the first account. It becomes the admin.
+
+Optional: recipe PDFs need a Gotenberg container, recipes from cooking videos need a Whisper service. Everything else works without them.</Overview>
+  <Category>Productivity:</Category>
+  <ExtraSearchTerms>recipes recipe cooking meal planner mealplan meal prep pantry freezer grocery shopping list kitchen food</ExtraSearchTerms>
+  <WebUI>http://[IP]:[PORT:9926]</WebUI>
+  <Icon>https://raw.githubusercontent.com/Suppe12/unraid-templates/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/Suppe12/kombuese/main/docs/screenshots/phone-discover.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Suppe12/kombuese/main/docs/screenshots/desktop-week.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Suppe12/kombuese/main/docs/screenshots/phone-mealprep.webp</Screenshot>
+  <!-- 99:100 is nobody:users, the owner of appdata on Unraid. The image's own user (1000) could not write there. -->
+  <ExtraParams>--user=99:100 --cap-drop=ALL --security-opt=no-new-privileges</ExtraParams>
+  <Config Name="Web page port" Target="9926" Default="9926" Mode="tcp" Description="Port of the web page." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/kombuese" Mode="rw" Description="Database, pictures and the key for stored credentials. Back up this folder." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Addresses" Target="KOMBUESE_URLS" Default="" Mode="" Description="Optional. Addresses you open the app with, separated by commas, for example https://kitchen.example.org,http://192.168.1.10:9926. An https address is needed for the camera (barcodes) and notifications." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Demo" Target="KOMBUESE_DEMO" Default="" Mode="" Description="Optional. Set to en or de before the first start to begin with a demo household. The password is shown once in the log." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Secret key" Target="KOMBUESE_SECRET_KEY" Default="" Mode="" Description="Optional. Long random text that encrypts stored credentials. Without it, a key is created in the data folder." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Trusted proxies" Target="KOMBUESE_TRUSTED_PROXIES" Default="" Mode="" Description="Optional. Address or network of your reverse proxy, for example 172.18.0.0/16." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PDF: Gotenberg address" Target="KOMBUESE_GOTENBERG_URL" Default="" Mode="" Description="Optional. Address of a Gotenberg container for recipe PDFs, for example http://192.168.1.10:3000." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PDF: address of this app" Target="KOMBUESE_INTERNAL_URL" Default="" Mode="" Description="Optional, only for PDFs. How the Gotenberg container reaches Kombüse, for example http://192.168.1.10:9926." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Videos: Whisper address" Target="KOMBUESE_WHISPER_URL" Default="" Mode="" Description="Optional. Whisper service that writes down cooking videos, for example http://192.168.1.10:9000. Can also be set in the app." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
